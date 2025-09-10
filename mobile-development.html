@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile App Development - Bonus IT Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #dc2626;
+            --secondary: #ea580c;
+            --background: #0a0a0a;
+            --foreground: #fafafa;
+            --muted: #262626;
+            --muted-foreground: #a3a3a3;
+            --border: #404040;
+            --card: #171717;
+            --card-foreground: #fafafa;
+            --primary-foreground: #fafafa;
+            --radius: 0.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--foreground);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: var(--primary-foreground);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .logo-accent {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--foreground);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background-color: rgba(220, 38, 38, 0.05);
+        }
+
+        /* Services Dropdown */
+        .services-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .services-dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.875rem 1.25rem;
+            color: var(--card-foreground);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(90deg, rgba(220, 38, 38, 0.1), transparent);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--foreground);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: rgba(220, 38, 38, 0.1);
+            color: var(--primary);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .mobile-menu.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            color: var(--card-foreground);
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid transparent;
+        }
+
+        .mobile-nav-link:hover {
+            background: linear-gradient(90deg, rgba(220, 38, 38, 0.1), transparent);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        .floating-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .floating-blob:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-blob:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(20px) rotate(240deg); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .process-step {
+            position: relative;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            transform: translateX(-50%);
+        }
+
+        .process-step:last-child::before {
+            display: none;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(220, 38, 38, 0.9), rgba(234, 88, 12, 0.9));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .platform-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .feature-card {
+            background: rgba(38, 38, 38, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(38, 38, 38, 0.8);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text">Bonus <span class="logo-accent">IT</span></span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="services-dropdown">
+                    <a href="#" class="nav-link">Services</a>
+                    <div class="dropdown-content">
+                        <a href="web-development.html" class="dropdown-item">Web Development</a>
+                        <a href="mobile-development.html" class="dropdown-item">Mobile Development</a>
+                        <a href="digital-marketing.html" class="dropdown-item">Digital Marketing</a>
+                    </div>
+                </div>
+                                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link" onclick="closeMobileMenu()">Home</a>
+            <a href="about.html" class="mobile-nav-link" onclick="closeMobileMenu()">About</a>
+            <a href="web-development.html" class="mobile-nav-link" onclick="closeMobileMenu()">Web Development</a>
+            <a href="mobile-development.html" class="mobile-nav-link" onclick="closeMobileMenu()">Mobile Development</a>
+            <a href="digital-marketing.html" class="mobile-nav-link" onclick="closeMobileMenu()">Digital Marketing</a>
+            <a href="contact.html" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Mobile Development Hero -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+            <div class="floating-blob"></div>
+            <div class="floating-blob"></div>
+            
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="fade-in stagger-1">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                        <span class="gradient-text">Mobile App</span><br>
+                        Development
+                    </h1>
+                </div>
+                <div class="fade-in stagger-2">
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                        Create powerful, user-friendly mobile applications for iOS and Android that engage your audience and drive business growth.
+                    </p>
+                </div>
+                <div class="fade-in stagger-3">
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="contact.html" class="bg-gradient-to-r from-red-600 to-orange-600 text-white px-8 py-4 rounded-lg font-semibold hover:from-red-700 hover:to-orange-700 transition-all duration-300 hover:scale-105">
+                            Start Your Project
+                        </a>
+                        <a href="#services" class="border border-gray-600 text-white px-8 py-4 rounded-lg font-semibold hover:border-red-600 hover:bg-red-600/10 transition-all duration-300">
+                            View Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Development Services -->
+        <section id="services" class="py-20 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Our <span class="gradient-text">Mobile Development</span> Services
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        From concept to deployment, we provide comprehensive mobile app development services tailored to your business needs.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card hover-lift fade-in stagger-1">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fab fa-apple text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">iOS Development</h3>
+                        <p class="text-gray-300 mb-6">Native iOS apps built with Swift and SwiftUI for optimal performance and user experience on Apple devices.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Swift & SwiftUI</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>App Store Optimization</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>iOS Design Guidelines</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card hover-lift fade-in stagger-2">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fab fa-android text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Android Development</h3>
+                        <p class="text-gray-300 mb-6">High-performance Android apps using Kotlin and modern Android development practices.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Kotlin & Java</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Material Design</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Google Play Store</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card hover-lift fade-in stagger-3">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-mobile-alt text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Cross-Platform</h3>
+                        <p class="text-gray-300 mb-6">Build once, deploy everywhere with React Native and Flutter for cost-effective solutions.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>React Native</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Flutter</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Code Reusability</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card hover-lift fade-in stagger-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-paint-brush text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">UI/UX Design</h3>
+                        <p class="text-gray-300 mb-6">Intuitive and engaging mobile app designs that provide exceptional user experiences.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>User Research</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Wireframing</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Prototyping</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card hover-lift fade-in stagger-1">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-cloud text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Backend Integration</h3>
+                        <p class="text-gray-300 mb-6">Seamless integration with APIs, databases, and cloud services for full-featured apps.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>API Development</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Database Design</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Cloud Services</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card hover-lift fade-in stagger-2">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-tools text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Maintenance & Support</h3>
+                        <p class="text-gray-300 mb-6">Ongoing support, updates, and maintenance to keep your app running smoothly.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Bug Fixes</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Performance Optimization</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Feature Updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Development Process -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Our <span class="gradient-text">Development Process</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        A proven methodology that ensures your mobile app is delivered on time, within budget, and exceeds expectations.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="process-step text-center fade-in stagger-1">
+                        <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl font-bold text-white">1</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Discovery & Planning</h3>
+                        <p class="text-gray-300">We analyze your requirements, target audience, and business goals to create a comprehensive project roadmap.</p>
+                    </div>
+
+                    <div class="process-step text-center fade-in stagger-2">
+                        <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl font-bold text-white">2</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Design & Prototyping</h3>
+                        <p class="text-gray-300">Create wireframes, mockups, and interactive prototypes to visualize the user experience and interface.</p>
+                    </div>
+
+                    <div class="process-step text-center fade-in stagger-3">
+                        <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl font-bold text-white">3</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Development & Testing</h3>
+                        <p class="text-gray-300">Build your app using best practices, conduct thorough testing, and ensure optimal performance across devices.</p>
+                    </div>
+
+                    <div class="process-step text-center fade-in stagger-4">
+                        <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl font-bold text-white">4</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Launch & Support</h3>
+                        <p class="text-gray-300">Deploy your app to app stores, provide ongoing maintenance, and implement updates based on user feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Development Portfolio -->
+        <section class="py-20 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Our <span class="gradient-text">Mobile App Portfolio</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Explore some of our successful mobile app projects that have helped businesses connect with their customers.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="E-commerce App" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">E-commerce App</h3>
+                            <p class="text-center mb-4">iOS & Android shopping app with payment integration</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">React Native</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Payment Gateway</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">E-commerce App</h3>
+                            <p class="text-gray-300 mb-4">Full-featured shopping app with secure payments and real-time inventory.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">React Native</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Stripe</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Fitness App" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">Fitness Tracker</h3>
+                            <p class="text-center mb-4">Health and fitness tracking with social features</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Swift</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">HealthKit</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Fitness Tracker</h3>
+                            <p class="text-gray-300 mb-4">Comprehensive fitness app with workout tracking and social sharing.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Swift</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">HealthKit</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Food Delivery App" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">Food Delivery</h3>
+                            <p class="text-center mb-4">On-demand food delivery with real-time tracking</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Flutter</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Maps API</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Food Delivery</h3>
+                            <p class="text-gray-300 mb-4">Multi-vendor food delivery platform with live order tracking.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Flutter</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Google Maps</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Social App" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">Social Network</h3>
+                            <p class="text-center mb-4">Community-focused social platform</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Kotlin</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Firebase</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Social Network</h3>
+                            <p class="text-gray-300 mb-4">Feature-rich social platform with messaging and content sharing.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Kotlin</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Firebase</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Banking App" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">Banking App</h3>
+                            <p class="text-center mb-4">Secure mobile banking with biometric authentication</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Swift</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Security</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Banking App</h3>
+                            <p class="text-gray-300 mb-4">Secure banking app with advanced security features and intuitive UX.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Swift</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Biometrics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Education App" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">Learning Platform</h3>
+                            <p class="text-center mb-4">Interactive educational app with gamification</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">React Native</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Gamification</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Learning Platform</h3>
+                            <p class="text-gray-300 mb-6">Engaging educational app with interactive lessons and progress tracking.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">React Native</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Gamification</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Ready to Build Your <span class="gradient-text">Mobile App?</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                        Let's discuss your mobile app idea and create something amazing together. Get in touch with our team today.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="contact.html" class="bg-gradient-to-r from-red-600 to-orange-600 text-white px-8 py-4 rounded-lg font-semibold hover:from-red-700 hover:to-orange-700 transition-all duration-300 hover:scale-105">
+                            Start Your Project
+                        </a>
+                        <a href="tel:+1234567890" class="border border-gray-600 text-white px-8 py-4 rounded-lg font-semibold hover:border-red-600 hover:bg-red-600/10 transition-all duration-300">
+                            Call Us Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold gradient-text mb-4">Bonus IT Solutions</h3>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        Transforming businesses through innovative technology solutions. We specialize in web development, mobile apps, and digital marketing.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="web-development.html" class="text-gray-300 hover:text-white transition-colors">Web Development</a></li>
+                        <li><a href="mobile-development.html" class="text-gray-300 hover:text-white transition-colors">Mobile Development</a></li>
+                        <li><a href="digital-marketing.html" class="text-gray-300 hover:text-white transition-colors">Digital Marketing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-300">
+                            <i class="fas fa-phone mr-2 text-red-500"></i>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="text-gray-300">
+                            <i class="fas fa-envelope mr-2 text-red-500"></i>
+                            info@bonusitsolutions.com
+                        </li>
+                        <li class="text-gray-300">
+                            <i class="fas fa-map-marker-alt mr-2 text-red-500"></i>
+                            123 Tech Street, Digital City
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 Bonus IT Solutions. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.remove('active');
+        }
+
+        // Dropdown menu functionality
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                const dropdown = toggle.closest('.dropdown');
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            document.querySelectorAll('.dropdown.active').forEach(dropdown => {
+                if (!dropdown.contains(e.target)) {
+                    dropdown.classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll to top functionality
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

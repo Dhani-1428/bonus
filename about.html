@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Bonus IT Solutions</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ef4444;
+            --accent: #f97316;
+            --background: #0a0a0a;
+            --foreground: #fafafa;
+            --card: #1a1a1a;
+            --card-foreground: #fafafa;
+            --muted: #262626;
+            --muted-foreground: #a3a3a3;
+            --border: #262626;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Replacing old navigation styles with enhanced navbar from index.html */
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(31, 31, 31, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--foreground);
+        }
+
+        .logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--primary);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.125rem;
+            color: var(--primary-foreground);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .logo-accent {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--foreground);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            padding: 0.5rem 0.75rem;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Services Dropdown */
+        .services-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.5rem 0;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .services-dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--card-foreground);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(220, 38, 38, 0.1);
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--foreground);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            color: var(--card-foreground);
+            text-decoration: none;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+        }
+
+        .mobile-nav-link:hover {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--primary);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .hero-blob-1 {
+            position: absolute;
+            top: 25%;
+            left: 25%;
+            width: 16rem;
+            height: 16rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 50%;
+            filter: blur(3rem);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero-blob-2 {
+            position: absolute;
+            bottom: 25%;
+            right: 25%;
+            width: 24rem;
+            height: 24rem;
+            background: rgba(249, 115, 22, 0.1);
+            border-radius: 50%;
+            filter: blur(3rem);
+            animation: pulse 4s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .hero-blob-3 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50rem;
+            height: 50rem;
+            background: linear-gradient(45deg, rgba(239, 68, 68, 0.05), rgba(249, 115, 22, 0.05));
+            border-radius: 50%;
+            filter: blur(3rem);
+            animation: spin 20s linear infinite;
+        }
+
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-left {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            animation: slideInTop 0.7s ease-out 0.3s both;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: slideInBottom 1s ease-out 0.5s both;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: slideInBottom 1s ease-out 0.7s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            animation: slideInBottom 1s ease-out 1s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: rgba(239, 68, 68, 0.9);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.25);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            animation: slideInBottom 1s ease-out 1.2s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .hero-right {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            animation: slideInRight 1s ease-out 0.8s both;
+        }
+
+        .feature-card {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            background: rgba(26, 26, 26, 0.5);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            background: rgba(26, 26, 26, 0.8);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.2);
+        }
+
+        .feature-card:nth-child(2) {
+            margin-top: 2rem;
+        }
+
+        .feature-card:nth-child(3) {
+            margin-top: -2rem;
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: rgba(239, 68, 68, 0.2);
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        .feature-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .feature-card:hover .feature-title {
+            color: var(--primary);
+        }
+
+        .feature-description {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            transition: color 0.3s ease;
+        }
+
+        .feature-card:hover .feature-description {
+            color: var(--card-foreground);
+        }
+
+        /* Story section */
+        .story-section {
+            padding: 6rem 0;
+            background: rgba(38, 38, 38, 0.3);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .story-content {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .story-text {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-card {
+            padding: 2rem;
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            transition: all 0.5s ease;
+            animation: slideInRight 1s ease-out 0.3s both;
+        }
+
+        .story-card:hover {
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.1);
+        }
+
+        .story-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .story-list {
+            list-style: none;
+        }
+
+        .story-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .story-bullet {
+            width: 0.5rem;
+            height: 0.5rem;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-top: 0.5rem;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .story-bullet:nth-child(2n) {
+            background: var(--accent);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 0 2rem;
+        }
+
+        .timeline-card {
+            padding: 1.5rem;
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.2);
+        }
+
+        .timeline-icon-wrapper {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-icon {
+            width: 3rem;
+            height: 3rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-card:hover .timeline-icon {
+            background: rgba(239, 68, 68, 0.2);
+            transform: scale(1.1);
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .timeline-card:hover .timeline-title {
+            color: var(--primary);
+        }
+
+        .timeline-description {
+            color: var(--muted-foreground);
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .timeline-card:hover .timeline-description {
+            color: var(--card-foreground);
+        }
+
+        .timeline-dot {
+            position: relative;
+            z-index: 10;
+        }
+
+        .timeline-dot::before {
+            content: '';
+            width: 1rem;
+            height: 1rem;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--background);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Stats section */
+        .stats-section {
+            padding: 6rem 0;
+            background: var(--background);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            background: rgba(26, 26, 26, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            transition: all 0.5s ease;
+            animation: slideInBottom 1s ease-out;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(239, 68, 68, 0.2);
+        }
+
+        .stat-icon {
+            width: 4rem;
+            height: 4rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            background: rgba(239, 68, 68, 0.2);
+            transform: scale(1.1) rotate(6deg);
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover .stat-value {
+            transform: scale(1.1);
+        }
+
+        .stat-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
+        }
+
+        .stat-card:hover .stat-title {
+            color: var(--primary);
+        }
+
+        .stat-desc {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .stat-card:hover .stat-desc {
+            color: var(--card-foreground);
+        }
+
+        /* Values section */
+        .values-section {
+            padding: 6rem 0;
+            background: rgba(38, 38, 38, 0.3);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            padding: 2rem;
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            transition: all 0.5s ease;
+            animation: slideInBottom 1s ease-out;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.2);
+        }
+
+        .value-icon {
+            width: 4rem;
+            height: 4rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            background: rgba(239, 68, 68, 0.2);
+            transform: scale(1.1) rotate(6deg);
+        }
+
+        .value-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .value-card:hover .value-title {
+            color: var(--primary);
+        }
+
+        .value-description {
+            color: var(--muted-foreground);
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .value-card:hover .value-description {
+            color: var(--card-foreground);
+        }
+
+        /* Team section */
+        .team-section {
+            padding: 6rem 0;
+            background: var(--background);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            padding: 2rem;
+            background: rgba(26, 26, 26, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            transition: all 0.5s ease;
+            animation: slideInBottom 1s ease-out;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.2);
+        }
+
+        .team-avatar {
+            width: 5rem;
+            height: 5rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.1);
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .team-card:hover .team-name {
+            color: var(--primary);
+        }
+
+        .team-role {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: var(--muted-foreground);
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .team-card:hover .team-bio {
+            color: var(--card-foreground);
+        }
+
+        /* Contact section */
+        .contact-section {
+            padding: 6rem 0;
+            background: rgba(38, 38, 38, 0.3);
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .contact-description {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-button:hover {
+            background: rgba(239, 68, 68, 0.9);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.25);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--muted-foreground);
+            text-decoration: none;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--foreground);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            text-align: center;
+            color: var(--muted-foreground);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInTop {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInBottom {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-right {
+                grid-template-columns: 1fr;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-line {
+                display: none;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                padding: 0;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Replacing old navigation with enhanced navbar from index.html -->
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text">Bonus <span class="logo-accent">IT</span></span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="services-dropdown">
+                    <a href="#services" class="nav-link">Services</a>
+                    <div class="dropdown-content">
+                        <a href="web-development.html" class="dropdown-item">Web Development</a>
+                        <a href="mobile-development.html" class="dropdown-item">Mobile Development</a>
+                        <a href="digital-marketing.html" class="dropdown-item">Digital Marketing</a>
+                    </div>
+                </div>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link" onclick="closeMobileMenu()">Home</a>
+            <a href="#services" class="mobile-nav-link" onclick="closeMobileMenu()">Services</a>
+            <a href="web-development.html" class="mobile-nav-link" onclick="closeMobileMenu()">Web Development</a>
+            <a href="mobile-development.html" class="mobile-nav-link" onclick="closeMobileMenu()">Mobile Development</a>
+            <a href="digital-marketing.html" class="mobile-nav-link" onclick="closeMobileMenu()">Digital Marketing</a>
+            <a href="about.html" class="mobile-nav-link" onclick="closeMobileMenu()">About</a>
+            <a href="contact.html" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg">
+            <div class="hero-blob-1"></div>
+            <div class="hero-blob-2"></div>
+            <div class="hero-blob-3"></div>
+        </div>
+        <div class="grid-pattern"></div>
+        
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary); margin-right: 0.5rem;">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="m22 21-3-3m0 0a5.5 5.5 0 1 0-7.78-7.78 5.5 5.5 0 0 0 7.78 7.78Z"/>
+                    </svg>
+                    <span>About Bonus IT Solutions</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Innovating
+                    <span class="gradient-text">Digital Solutions</span>
+                </h1>
+
+                <p class="hero-description">
+                    We are a passionate team of developers, designers, and digital marketers dedicated to transforming
+                    businesses through innovative technology solutions and strategic digital growth.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#story" class="btn btn-primary">
+                        Our Story
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14m-7-7 7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#team" class="btn btn-outline">Meet Our Team</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">2019</div>
+                        <div class="stat-label">Founded</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Team Members</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Our Mission</h3>
+                    <p class="feature-description">Empowering businesses with cutting-edge technology</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="m22 21-3-3m0 0a5.5 5.5 0 1 0-7.78-7.78 5.5 5.5 0 0 0 7.78 7.78Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Our Team</h3>
+                    <p class="feature-description">Talented professionals passionate about innovation</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                            <path d="m15.5 2-1.2 2.6a2 2 0 0 1-1.7 1.2l-2.6.4c-.5.1-.8.7-.5 1.1l2 2.3c.3.4.4 1 .2 1.5l-.7 2.5c-.1.5.4 1 .9.7l2.3-1.3c.5-.3 1.1-.3 1.6 0l2.3 1.3c.5.3 1-.2.9-.7l-.7-2.5c-.2-.5-.1-1.1.2-1.5l2-2.3c.3-.4 0-1-.5-1.1l-2.6-.4a2 2 0 0 1-1.7-1.2L15.5 2Z"/>
+                            <path d="M6.5 2 5.3 4.6a2 2 0 0 1-1.7 1.2l-2.6.4c-.5.1-.8.7-.5 1.1l2 2.3c.3.4.4 1 .2 1.5l-.7 2.5c-.1.5.4 1 .9.7l2.3-1.3c.5-.3 1.1-.3 1.6 0l2.3 1.3c.5.3 1-.2.9-.7l-.7-2.5c-.2-.5-.1-1.1.2-1.5l2-2.3c.3-.4 0-1-.5-1.1l-2.6-.4a2 2 0 0 1-1.7-1.2L6.5 2Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Our Values</h3>
+                    <p class="feature-description">Excellence, integrity, and client success</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Our Vision</h3>
+                    <p class="feature-description">Leading the digital transformation revolution</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="story-section">
+        <div class="section-container">
+            <div class="story-grid">
+                <div class="story-content">
+                    <h2 class="section-title">
+                        Our <span class="gradient-text">Journey</span>
+                    </h2>
+                    <p class="story-text">
+                        What started as a small team of passionate developers has grown into a full-service digital solutions
+                        company. We've helped hundreds of businesses transform their digital presence and achieve remarkable
+                        growth.
+                    </p>
+                    <p class="story-text">
+                        Our commitment to innovation, quality, and client success has been the driving force behind our growth.
+                        Every project we undertake is an opportunity to push boundaries and deliver exceptional results.
+                    </p>
+                </div>
+
+                <div class="story-card">
+                    <h3>Why Choose Us?</h3>
+                    <ul class="story-list">
+                        <li>
+                            <div class="story-bullet"></div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 0.25rem;">Proven Expertise</h4>
+                                <p style="font-size: 0.875rem; color: var(--muted-foreground);">5+ years of experience delivering successful projects</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="story-bullet"></div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 0.25rem;">Client-Centric Approach</h4>
+                                <p style="font-size: 0.875rem; color: var(--muted-foreground);">Your success is our priority, always</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="story-bullet"></div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 0.25rem;">Cutting-Edge Technology</h4>
+                                <p style="font-size: 0.875rem; color: var(--muted-foreground);">Latest tools and frameworks for optimal results</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="story-bullet"></div>
+                            <div>
+                                <h4 style="font-weight: 600; margin-bottom: 0.25rem;">24/7 Support</h4>
+                                <p style="font-size: 0.875rem; color: var(--muted-foreground);">Ongoing support and maintenance services</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item" style="animation-delay: 0.5s;">
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                                        <path d="m9 12 2 2 4-4"/>
+                                        <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/>
+                                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                                    </svg>
+                                </div>
+                                <div class="timeline-year">2019</div>
+                            </div>
+                            <h3 class="timeline-title">The Beginning</h3>
+                            <p class="timeline-description">Founded with a vision to bridge the gap between innovative technology and business success.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"></div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.7s;">
+                    <div class="timeline-content"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                                        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                                        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                                        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                                    </svg>
+                                </div>
+                                <div class="timeline-year">2020</div>
+                            </div>
+                            <h3 class="timeline-title">First Major Success</h3>
+                            <p class="timeline-description">Delivered our first enterprise-level project, establishing our reputation for quality and reliability.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.9s;">
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="m22 21-3-3m0 0a5.5 5.5 0 1 0-7.78-7.78 5.5 5.5 0 0 0 7.78 7.78Z"/>
+                                    </svg>
+                                </div>
+                                <div class="timeline-year">2021</div>
+                            </div>
+                            <h3 class="timeline-title">Team Expansion</h3>
+                            <p class="timeline-description">Grew our team to 25+ talented professionals across development, design, and marketing.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"></div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 1.1s;">
+                    <div class="timeline-content"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                                        <path d="m15.5 2-1.2 2.6a2 2 0 0 1-1.7 1.2l-2.6.4c-.5.1-.8.7-.5 1.1l2 2.3c.3.4.4 1 .2 1.5l-.7 2.5c-.1.5.4 1 .9.7l2.3-1.3c.5-.3 1.1-.3 1.6 0l2.3 1.3c.5.3 1-.2.9-.7l-.7-2.5c-.2-.5-.1-1.1.2-1.5l2-2.3c.3-.4 0-1-.5-1.1l-2.6-.4a2 2 0 0 1-1.7-1.2L15.5 2Z"/>
+                                    </svg>
+                                </div>
+                                <div class="timeline-year">2024</div>
+                            </div>
+                            <h3 class="timeline-title">Industry Recognition</h3>
+                            <p class="timeline-description">Recognized as a leading IT solutions provider with 1000+ successful projects completed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="section-container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="section-title">
+                    Our <span class="gradient-text">Achievements</span>
+                </h2>
+                <p class="story-text" style="max-width: 48rem; margin: 0 auto;">
+                    Numbers that reflect our commitment to excellence and the trust our clients place in us.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card" style="animation-delay: 0.5s;">
+                    <div class="stat-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="m22 21-3-3m0 0a5.5 5.5 0 1 0-7.78-7.78 5.5 5.5 0 0 0 7.78 7.78Z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">50+</div>
+                    <h3 class="stat-title">Team Members</h3>
+                    <p class="stat-desc">Talented professionals across all disciplines</p>
+                </div>
+
+                <div class="stat-card" style="animation-delay: 0.7s;">
+                    <div class="stat-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">1000+</div>
+                    <h3 class="stat-title">Projects Completed</h3>
+                    <p class="stat-desc">Successful deliveries across various industries</p>
+                </div>
+
+                <div class="stat-card" style="animation-delay: 0.9s;">
+                    <div class="stat-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">25+</div>
+                    <h3 class="stat-title">Countries Served</h3>
+                    <p class="stat-desc">Global reach with local expertise</p>
+                </div>
+
+                <div class="stat-card" style="animation-delay: 1.1s;">
+                    <div class="stat-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                            <path d="m15.5 2-1.2 2.6a2 2 0 0 1-1.7 1.2l-2.6.4c-.5.1-.8.7-.5 1.1l2 2.3c.3.4.4 1 .2 1.5l-.7 2.5c-.1.5.4 1 .9.7l2.3-1.3c.5-.3 1.1-.3 1.6 0l2.3 1.3c.5.3 1-.2.9-.7l-.7-2.5c-.2-.5-.1-1.1.2-1.5l2-2.3c.3-.4 0-1-.5-1.1l-2.6-.4a2 2 0 0 1-1.7-1.2L15.5 2Z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">99%</div>
+                    <h3 class="stat-title">Client Satisfaction</h3>
+                    <p class="stat-desc">Consistently exceeding expectations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="section-container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="section-title">
+                    Our Core <span class="gradient-text">Values</span>
+                </h2>
+                <p class="story-text" style="max-width: 48rem; margin: 0 auto;">
+                    The principles that guide our work and define our culture, ensuring we deliver exceptional value to every client.
+                </p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card" style="animation-delay: 0.5s;">
+                    <div class="value-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="value-title">Client Success</h3>
+                    <p class="value-description">Your success is our success. We're committed to delivering solutions that drive real business results.</p>
+                </div>
+
+                <div class="value-card" style="animation-delay: 0.7s;">
+                    <div class="value-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="value-title">Integrity</h3>
+                    <p class="value-description">We believe in honest communication, transparent processes, and ethical business practices.</p>
+                </div>
+
+                <div class="value-card" style="animation-delay: 0.9s;">
+                    <div class="value-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="value-title">Innovation</h3>
+                    <p class="value-description">We stay ahead of technology trends to provide cutting-edge solutions for our clients.</p>
+                </div>
+
+                <div class="value-card" style="animation-delay: 1.1s;">
+                    <div class="value-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="m22 21-3-3m0 0a5.5 5.5 0 1 0-7.78-7.78 5.5 5.5 0 0 0 7.78 7.78Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="value-title">Collaboration</h3>
+                    <p class="value-description">We work closely with our clients as partners, fostering open communication and teamwork.</p>
+                </div>
+
+                <div class="value-card" style="animation-delay: 1.3s;">
+                    <div class="value-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/>
+                        </svg>
+                    </div>
+                    <h3 class="value-title">Excellence</h3>
+                    <p class="value-description">We strive for perfection in every project, maintaining the highest standards of quality.</p>
+                </div>
+
+                <div class="value-card" style="animation-delay: 1.5s;">
+                    <div class="value-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                            <path d="m9 12 2 2 4-4"/>
+                            <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/>
+                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                        </svg>
+                    </div>
+                    <h3 class="value-title">Continuous Learning</h3>
+                    <p class="value-description">We invest in our team's growth and stay updated with the latest industry developments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team-section">
+        <div class="section-container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="section-title">
+                    Meet Our <span class="gradient-text">Team</span>
+                </h2>
+                <p class="story-text" style="max-width: 48rem; margin: 0 auto;">
+                    The talented individuals behind our success, each bringing unique expertise and passion to every project.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card" style="animation-delay: 0.5s;">
+                    <div class="team-avatar">JS</div>
+                    <h3 class="team-name">John Smith</h3>
+                    <p class="team-role">CEO & Founder</p>
+                    <p class="team-bio">Visionary leader with 10+ years in tech industry, passionate about innovation and client success.</p>
+                </div>
+
+                <div class="team-card" style="animation-delay: 0.7s;">
+                    <div class="team-avatar">SD</div>
+                    <h3 class="team-name">Sarah Davis</h3>
+                    <p class="team-role">CTO</p>
+                    <p class="team-bio">Technical expert leading our development teams with expertise in modern web technologies.</p>
+                </div>
+
+                <div class="team-card" style="animation-delay: 0.9s;">
+                    <div class="team-avatar">MJ</div>
+                    <h3 class="team-name">Mike Johnson</h3>
+                    <p class="team-role">Lead Developer</p>
+                    <p class="team-bio">Full-stack developer with passion for creating scalable and efficient web applications.</p>
+                </div>
+
+                <div class="team-card" style="animation-delay: 1.1s;">
+                    <div class="team-avatar">EW</div>
+                    <h3 class="team-name">Emily Wilson</h3>
+                    <p class="team-role">UI/UX Designer</p>
+                    <p class="team-bio">Creative designer focused on user-centered design and creating beautiful digital experiences.</p>
+                </div>
+
+                <div class="team-card" style="animation-delay: 1.3s;">
+                    <div class="team-avatar">DB</div>
+                    <h3 class="team-name">David Brown</h3>
+                    <p class="team-role">Marketing Director</p>
+                    <p class="team-bio">Digital marketing strategist helping businesses grow their online presence and reach.</p>
+                </div>
+
+                <div class="team-card" style="animation-delay: 1.5s;">
+                    <div class="team-avatar">LG</div>
+                    <h3 class="team-name">Lisa Garcia</h3>
+                    <p class="team-role">Project Manager</p>
+                    <p class="team-bio">Experienced project manager ensuring smooth delivery and client satisfaction on every project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="section-container">
+            <div class="contact-content">
+                <h2 class="contact-title">
+                    Ready to Start Your <span class="gradient-text">Project?</span>
+                </h2>
+                <p class="contact-description">
+                    Let's discuss how we can help transform your business with innovative digital solutions.
+                </p>
+                <a href="contact.html" class="contact-button">
+                    Get Started Today
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14m-7-7 7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Bonus IT Solutions</h3>
+                <p>Transforming businesses through innovative technology solutions and strategic digital growth.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="web-development.html">Web Development</a></li>
+                    <li><a href="mobile-development.html">Mobile Development</a></li>
+                    <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>Email: info@bonusitsolutions.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Bonus IT Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.remove('active');
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + (element.textContent.includes('+') ? '+' : element.textContent.includes('%') ? '%' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start) + (element.textContent.includes('+') ? '+' : element.textContent.includes('%') ? '%' : '');
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animate counters in stats section
+                    if (entry.target.classList.contains('stats-section')) {
+                        const statValues = entry.target.querySelectorAll('.stat-value');
+                        statValues.forEach(stat => {
+                            const text = stat.textContent;
+                            const number = parseInt(text.replace(/\D/g, ''));
+                            if (number) {
+                                animateCounter(stat, number);
+                            }
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe stats section
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+    </script>
+</body>
+</html>

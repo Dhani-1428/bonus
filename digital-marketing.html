@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Marketing - Bonus IT Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #dc2626;
+            --secondary: #ea580c;
+            --background: #0a0a0a;
+            --foreground: #fafafa;
+            --muted: #262626;
+            --muted-foreground: #a3a3a3;
+            --border: #404040;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .floating-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .floating-blob:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-blob:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(20px) rotate(240deg); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .process-step {
+            position: relative;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            transform: translateX(-50%);
+        }
+
+        .process-step:last-child::before {
+            display: none;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(220, 38, 38, 0.9), rgba(234, 88, 12, 0.9));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .service-card {
+            background: rgba(38, 38, 38, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            background: rgba(38, 38, 38, 0.8);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .metric-card {
+            background: rgba(38, 38, 38, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            background: rgba(38, 38, 38, 0.8);
+            border-color: var(--primary);
+        }
+         /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(31, 31, 31, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--foreground);
+        }
+
+        .logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--primary);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.125rem;
+            color: var(--primary-foreground);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .logo-accent {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--foreground);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            padding: 0.5rem 0.75rem;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Services Dropdown */
+        .services-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.5rem 0;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .services-dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--card-foreground);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(220, 38, 38, 0.1);
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--foreground);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            color: var(--card-foreground);
+            text-decoration: none;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+        }
+
+        .mobile-nav-link:hover {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--primary);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+          /* Responsive design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-methods {
+                gap: 1rem;
+            }
+
+            .contact-method {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text">Bonus <span class="logo-accent">IT</span></span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="services-dropdown">
+                    <a href="#services" class="nav-link">Services</a>
+                    <div class="dropdown-content">
+                        <a href="web-development.html" class="dropdown-item">Web Development</a>
+                        <a href="mobile-development.html" class="dropdown-item">Mobile Development</a>
+                        <a href="digital-marketing.html" class="dropdown-item">Digital Marketing</a>
+                    </div>
+                </div>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link" onclick="closeMobileMenu()">Home</a>
+            <a href="#services" class="mobile-nav-link" onclick="closeMobileMenu()">Services</a>
+            <a href="web-development.html" class="mobile-nav-link" onclick="closeMobileMenu()">Web Development</a>
+            <a href="mobile-development.html" class="mobile-nav-link" onclick="closeMobileMenu()">Mobile Development</a>
+            <a href="digital-marketing.html" class="mobile-nav-link" onclick="closeMobileMenu()">Digital Marketing</a>
+            <a href="about.html" class="mobile-nav-link" onclick="closeMobileMenu()">About</a>
+            <a href="contact.html" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a>
+        </div>
+    </nav>
+    <main>
+        <!-- Digital Marketing Hero -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+            <div class="floating-blob"></div>
+            <div class="floating-blob"></div>
+            
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="fade-in stagger-1">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                        <span class="gradient-text">Digital Marketing</span><br>
+                        Excellence
+                    </h1>
+                </div>
+                <div class="fade-in stagger-2">
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                        Drive growth, increase visibility, and maximize ROI with our comprehensive digital marketing strategies tailored to your business goals.
+                    </p>
+                </div>
+                <div class="fade-in stagger-3">
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="contact.html" class="bg-gradient-to-r from-red-600 to-orange-600 text-white px-8 py-4 rounded-lg font-semibold hover:from-red-700 hover:to-orange-700 transition-all duration-300 hover:scale-105">
+                            Start Your Campaign
+                        </a>
+                        <a href="#services" class="border border-gray-600 text-white px-8 py-4 rounded-lg font-semibold hover:border-red-600 hover:bg-red-600/10 transition-all duration-300">
+                            View Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Marketing Services -->
+        <section id="services" class="py-20 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Our <span class="gradient-text">Digital Marketing</span> Services
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Comprehensive digital marketing solutions to help your business reach its full potential online.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="service-card hover-lift fade-in stagger-1">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-search text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">SEO Optimization</h3>
+                        <p class="text-gray-300 mb-6">Improve your search engine rankings and drive organic traffic with our proven SEO strategies.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Keyword Research</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>On-Page SEO</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Technical SEO</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card hover-lift fade-in stagger-2">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-bullhorn text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">PPC Advertising</h3>
+                        <p class="text-gray-300 mb-6">Maximize your ROI with targeted pay-per-click campaigns across Google, Facebook, and other platforms.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Google Ads</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Facebook Ads</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Campaign Optimization</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card hover-lift fade-in stagger-3">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-share-alt text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Social Media Marketing</h3>
+                        <p class="text-gray-300 mb-6">Build your brand presence and engage with your audience across all major social media platforms.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Content Strategy</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Community Management</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Social Advertising</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card hover-lift fade-in stagger-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-envelope text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Email Marketing</h3>
+                        <p class="text-gray-300 mb-6">Nurture leads and retain customers with personalized email campaigns that drive conversions.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Campaign Design</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Automation</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>A/B Testing</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card hover-lift fade-in stagger-1">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-pen-fancy text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Content Marketing</h3>
+                        <p class="text-gray-300 mb-6">Create compelling content that attracts, engages, and converts your target audience.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Blog Writing</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Video Content</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Infographics</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card hover-lift fade-in stagger-2">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Analytics & Reporting</h3>
+                        <p class="text-gray-300 mb-6">Track performance and optimize campaigns with detailed analytics and comprehensive reporting.</p>
+                        <ul class="text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Google Analytics</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>Custom Dashboards</li>
+                            <li><i class="fas fa-check text-red-500 mr-2"></i>ROI Tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Marketing Process -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Our <span class="gradient-text">Marketing Process</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        A data-driven approach that delivers measurable results and sustainable growth for your business.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="process-step text-center fade-in stagger-1">
+                        <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl font-bold text-white">1</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Strategy & Research</h3>
+                        <p class="text-gray-300">Analyze your market, competitors, and audience to develop a comprehensive marketing strategy.</p>
+                    </div>
+
+                    <div class="process-step text-center fade-in stagger-2">
+                        <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl font-bold text-white">2</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Campaign Creation</h3>
+                        <p class="text-gray-300">Design and develop targeted campaigns across multiple channels to reach your ideal customers.</p>
+                    </div>
+
+                    <div class="process-step text-center fade-in stagger-3">
+                        <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl font-bold text-white">3</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Implementation</h3>
+                        <p class="text-gray-300">Launch campaigns with careful monitoring and real-time adjustments for optimal performance.</p>
+                    </div>
+
+                    <div class="process-step text-center fade-in stagger-4">
+                        <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl font-bold text-white">4</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Optimization</h3>
+                        <p class="text-gray-300">Continuously analyze data and optimize campaigns to improve ROI and achieve better results.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Marketing Portfolio -->
+        <section class="py-20 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Our <span class="gradient-text">Success Stories</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        See how we've helped businesses achieve remarkable growth through strategic digital marketing.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="E-commerce Campaign" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">E-commerce Growth</h3>
+                            <p class="text-center mb-4">300% increase in online sales through SEO and PPC</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">SEO</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Google Ads</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">E-commerce Growth</h3>
+                            <p class="text-gray-300 mb-4">Comprehensive digital marketing strategy that tripled online sales.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">SEO</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">PPC</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Social Media Campaign" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">Social Media Success</h3>
+                            <p class="text-center mb-4">500% growth in social media engagement</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Social Media</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Content</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Social Media Success</h3>
+                            <p class="text-gray-300 mb-4">Strategic social media campaigns that dramatically increased engagement.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Instagram</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Facebook</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Local SEO Campaign" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">Local SEO Victory</h3>
+                            <p class="text-center mb-4">Top 3 rankings for all target keywords</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Local SEO</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">GMB</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Local SEO Victory</h3>
+                            <p class="text-gray-300 mb-4">Dominated local search results for a service-based business.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Local SEO</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Google My Business</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Email Marketing Campaign" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">Email Marketing ROI</h3>
+                            <p class="text-center mb-4">4200% ROI from email campaigns</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Email</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Automation</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Email Marketing ROI</h3>
+                            <p class="text-gray-300 mb-4">Exceptional ROI through targeted email marketing automation.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Mailchimp</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Automation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Content Marketing Campaign" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">Content Marketing</h3>
+                            <p class="text-center mb-4">1000% increase in organic traffic</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Content</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Blogging</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Content Marketing</h3>
+                            <p class="text-gray-300 mb-4">Strategic content creation that drove massive organic traffic growth.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Blog</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">SEO Content</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-gray-800 rounded-lg overflow-hidden hover-lift">
+                        <img src="/placeholder.svg?height=300&width=400" alt="PPC Campaign" class="w-full h-64 object-cover">
+                        <div class="portfolio-overlay">
+                            <h3 class="text-2xl font-bold mb-2">PPC Excellence</h3>
+                            <p class="text-center mb-4">250% improvement in conversion rate</p>
+                            <div class="flex space-x-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Google Ads</span>
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Optimization</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">PPC Excellence</h3>
+                            <p class="text-gray-300 mb-4">Optimized PPC campaigns that significantly improved conversion rates.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Google Ads</span>
+                                <span class="bg-red-600/20 text-red-400 px-2 py-1 rounded text-sm">Facebook Ads</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Ready to Grow Your <span class="gradient-text">Business?</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                        Let's create a digital marketing strategy that drives real results for your business. Contact us today for a free consultation.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="contact.html" class="bg-gradient-to-r from-red-600 to-orange-600 text-white px-8 py-4 rounded-lg font-semibold hover:from-red-700 hover:to-orange-700 transition-all duration-300 hover:scale-105">
+                            Get Free Consultation
+                        </a>
+                        <a href="tel:+1234567890" class="border border-gray-600 text-white px-8 py-4 rounded-lg font-semibold hover:border-red-600 hover:bg-red-600/10 transition-all duration-300">
+                            Call Us Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold gradient-text mb-4">Bonus IT Solutions</h3>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        Transforming businesses through innovative technology solutions. We specialize in web development, mobile apps, and digital marketing.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="web-development.html" class="text-gray-300 hover:text-white transition-colors">Web Development</a></li>
+                        <li><a href="mobile-development.html" class="text-gray-300 hover:text-white transition-colors">Mobile Development</a></li>
+                        <li><a href="digital-marketing.html" class="text-gray-300 hover:text-white transition-colors">Digital Marketing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-300">
+                            <i class="fas fa-phone mr-2 text-red-500"></i>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="text-gray-300">
+                            <i class="fas fa-envelope mr-2 text-red-500"></i>
+                            info@bonusitsolutions.com
+                        </li>
+                        <li class="text-gray-300">
+                            <i class="fas fa-map-marker-alt mr-2 text-red-500"></i>
+                            123 Tech Street, Digital City
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 Bonus IT Solutions. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        // Scroll to top functionality
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
